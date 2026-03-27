@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EJE-PR — Escola Judiciária Eleitoral do Paraná</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pr-navy: #1B3A6B;
+      --pr-navy-dark: #122a52;
+      --pr-green: #2E7D5A;
+      --pr-accent: #C8440E;
+      --pr-cap: #1B3A6B;
+      --pr-sci: #2E7D5A;
+      --pr-cid: #C8440E;
+      --pr-bg: #F8F9FB;
+      --pr-surface: #FFFFFF;
+      --pr-border: rgba(0,0,0,0.08);
+      --pr-text: #111827;
+      --pr-muted: #6B7280;
+      --pr-light: #E8EDF5;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Source Sans 3', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--pr-bg);
+      color: var(--pr-text);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    .nav {
+      background: var(--pr-surface);
+      border-bottom: 1px solid var(--pr-border);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-logo {
+      width: 38px; height: 38px;
+      background: var(--pr-navy);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--pr-navy);
+      line-height: 1.2;
+    }
+    .nav-sub {
+      font-size: 10px;
+      color: var(--pr-muted);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .nav-link {
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--pr-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-weight: 500;
+      border: none;
+      background: none;
+      font-family: var(--sans);
+    }
+    .nav-link:hover { background: var(--pr-bg); color: var(--pr-navy); }
+    .nav-moodle {
+      padding: 8px 18px;
+      background: var(--pr-navy);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      margin-left: 8px;
+      transition: background 0.15s;
+      font-family: var(--sans);
+    }
+    .nav-moodle:hover { background: var(--pr-navy-dark); }
+
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1B3A6B 0%, #122a52 55%, #0d1f3c 100%);
+      padding: 72px 32px 96px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 60%, rgba(46,125,90,0.18) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(200,68,14,0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(255,255,255,0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.85);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 46px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.12;
+      margin: 0 auto 18px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.68);
+      margin: 0 auto 40px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary-hero {
+      padding: 14px 30px;
+      background: #fff;
+      color: var(--pr-navy);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      font-family: var(--sans);
+    }
+    .btn-primary-hero:hover { background: #f0f4ff; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+    .btn-secondary-hero {
+      padding: 14px 30px;
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.92);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28);
+      transition: all 0.2s;
+      font-family: var(--sans);
+    }
+    .btn-secondary-hero:hover { background: rgba(255,255,255,0.22); }
+
+    /* SEARCH CARD */
+    .search-wrap {
+      background: var(--pr-bg);
+      padding-bottom: 0;
+    }
+    .search-card {
+      background: var(--pr-surface);
+      border-radius: 18px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.05);
+      padding: 30px 32px;
+      max-width: 760px;
+      margin: -44px auto 0;
+      position: relative;
+      z-index: 10;
+    }
+    .search-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--pr-navy);
+      margin-bottom: 12px;
+    }
+    .search-input-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--pr-bg);
+      border: 2px solid transparent;
+      border-radius: 11px;
+      padding: 4px 4px 4px 18px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-input-wrap:focus-within {
+      border-color: var(--pr-navy);
+      background: #fff;
+    }
+    .search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: var(--sans);
+      font-size: 15px;
+      color: var(--pr-text);
+      outline: none;
+      padding: 10px 0;
+    }
+    .search-input::placeholder { color: var(--pr-muted); }
+    .search-btn {
+      padding: 11px 24px;
+      background: var(--pr-navy);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+      transition: background 0.15s;
+      font-family: var(--sans);
+    }
+    .search-btn:hover { background: var(--pr-navy-dark); }
+    .search-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      align-items: center;
+    }
+    .chips-label { font-size: 12px; color: var(--pr-muted); margin-right: 2px; }
+    .chip {
+      padding: 5px 13px;
+      background: var(--pr-light);
+      color: var(--pr-navy);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: var(--sans);
+    }
+    .chip:hover { background: var(--pr-navy); color: #fff; }
+
+    /* SHORTCUTS */
+    .shortcuts-wrap {
+      padding: 24px 32px 8px;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .shortcut {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--pr-surface);
+      border: 1px solid var(--pr-border);
+      border-radius: 28px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--pr-text);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: var(--sans);
+    }
+    .shortcut:hover { border-color: var(--pr-navy); color: var(--pr-navy); box-shadow: 0 2px 10px rgba(27,58,107,0.12); }
+
+    /* SECTION */
+    .section { padding: 60px 32px; max-width: 1240px; margin: 0 auto; }
+    .section-sm { padding: 44px 32px; max-width: 1240px; margin: 0 auto; }
+    .section-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--pr-navy);
+      margin-bottom: 6px;
+    }
+    .section-sub { font-size: 14px; color: var(--pr-muted); margin-bottom: 0; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 30px;
+    }
+    .see-all {
+      font-size: 13px;
+      color: var(--pr-navy);
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      background: none;
+      padding: 0;
+      font-family: var(--sans);
+      white-space: nowrap;
+    }
+    .see-all:hover { text-decoration: underline; }
+
+    /* PERFIS */
+    .perfis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 12px;
+    }
+    .perfil-card {
+      background: var(--pr-surface);
+      border: 1px solid var(--pr-border);
+      border-radius: 13px;
+      padding: 20px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .perfil-card:hover {
+      border-color: var(--pr-navy);
+      box-shadow: 0 6px 20px rgba(27,58,107,0.1);
+      transform: translateY(-2px);
+    }
+    .perfil-icon {
+      width: 44px; height: 44px;
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 11px;
+      font-size: 20px;
+    }
+    .perfil-name { font-size: 13px; font-weight: 600; color: var(--pr-text); margin-bottom: 4px; }
+    .perfil-hint { font-size: 11px; color: var(--pr-muted); line-height: 1.45; }
+
+    /* EIXOS */
+    .eixos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .eixo-card {
+      border-radius: 16px;
+      padding: 30px 26px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .eixo-cap { background: var(--pr-cap); }
+    .eixo-sci { background: var(--pr-sci); }
+    .eixo-cid { background: var(--pr-cid); }
+    .eixo-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.22); }
+    .eixo-num {
+      font-family: var(--serif);
+      font-size: 64px;
+      color: rgba(255,255,255,0.1);
+      font-weight: 700;
+      position: absolute;
+      top: 8px;
+      right: 18px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .eixo-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.88);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .eixo-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .eixo-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .eixo-items { display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
+    .eixo-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.82);
+    }
+    .eixo-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+      flex-shrink: 0;
+    }
+    .eixo-btn {
+      padding: 9px 20px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28);
+      transition: all 0.15s;
+      font-family: var(--sans);
+    }
+    .eixo-btn:hover { background: rgba(255,255,255,0.26); }
+
+    /* PROJETOS */
+    .projetos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .projeto-card {
+      background: var(--pr-surface);
+      border: 1px solid var(--pr-border);
+      border-radius: 13px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .projeto-card:hover { box-shadow: 0 10px 36px rgba(0,0,0,0.1); transform: translateY(-2px); }
+    .projeto-thumb { height: 7px; }
+    .projeto-body { padding: 20px; }
+    .projeto-eixo-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .tag-cid { background: #fdeee8; color: #993c1d; }
+    .tag-cap { background: #e6edf8; color: #1B3A6B; }
+    .tag-sci { background: #e5f4ed; color: #1a5c3e; }
+    .projeto-name {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--pr-text);
+      margin-bottom: 7px;
+      line-height: 1.3;
+    }
+    .projeto-desc { font-size: 13px; color: var(--pr-muted); line-height: 1.6; margin-bottom: 14px; }
+    .projeto-publico { font-size: 11px; color: var(--pr-muted); }
+
+    /* CURSOS */
+    .cursos-section-bg { background: var(--pr-light); padding: 56px 0; }
+    .cursos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .curso-card {
+      background: var(--pr-surface);
+      border: 1px solid var(--pr-border);
+      border-radius: 13px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .curso-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.09); transform: translateY(-2px); }
+    .curso-meta { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .meta-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-ead { background: #e6edf8; color: #1B3A6B; }
+    .badge-presencial { background: #e5f4ed; color: #1a5c3e; }
+    .badge-aq { background: #fef3c7; color: #92400e; }
+    .curso-name { font-size: 15px; font-weight: 600; color: var(--pr-text); margin-bottom: 7px; line-height: 1.35; }
+    .curso-desc { font-size: 13px; color: var(--pr-muted); line-height: 1.6; margin-bottom: 18px; }
+    .curso-footer { display: flex; justify-content: space-between; align-items: center; }
+    .curso-duracao { font-size: 12px; color: var(--pr-muted); }
+    .btn-curso {
+      padding: 8px 18px;
+      background: var(--pr-navy);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s;
+      font-family: var(--sans);
+    }
+    .btn-curso:hover { background: var(--pr-navy-dark); }
+
+    /* EVENTOS */
+    .eventos-list { display: flex; flex-direction: column; gap: 12px; }
+    .evento-item {
+      background: var(--pr-surface);
+      border: 1px solid var(--pr-border);
+      border-radius: 11px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .evento-item:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.07); transform: translateX(3px); }
+    .evento-date {
+      text-align: center;
+      min-width: 52px;
+      background: var(--pr-light);
+      border-radius: 9px;
+      padding: 9px 7px;
+      flex-shrink: 0;
+    }
+    .evento-day { font-size: 22px; font-weight: 700; color: var(--pr-navy); line-height: 1; }
+    .evento-month { font-size: 10px; font-weight: 600; color: var(--pr-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; }
+    .evento-info { flex: 1; }
+    .evento-name { font-size: 14px; font-weight: 600; color: var(--pr-text); margin-bottom: 4px; }
+    .evento-tipo { font-size: 12px; color: var(--pr-muted); }
+    .evento-cta {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pr-navy);
+      border: 1px solid var(--pr-light);
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: none;
+      white-space: nowrap;
+      transition: all 0.15s;
+      font-family: var(--sans);
+    }
+    .evento-cta:hover { background: var(--pr-light); }
+
+    /* STATS */
+    .stats-bar { background: var(--pr-navy); padding: 40px 32px; }
+    .stats-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: var(--serif); font-size: 40px; font-weight: 700; color: #fff; line-height: 1; }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 7px; }
+
+    /* RESULTS PAGE */
+    .results-topbar {
+      background: var(--pr-surface);
+      border-bottom: 1px solid var(--pr-border);
+      padding: 18px 32px;
+      position: sticky;
+      top: 60px;
+      z-index: 90;
+    }
+    .results-topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--pr-muted);
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      transition: color 0.15s;
+      white-space: nowrap;
+      font-family: var(--sans);
+    }
+    .back-btn:hover { color: var(--pr-navy); }
+    .results-query-wrap {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--pr-bg);
+      border: 1.5px solid var(--pr-border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      transition: border-color 0.2s;
+    }
+    .results-query-wrap:focus-within { border-color: var(--pr-navy); background: #fff; }
+    .results-query-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--pr-text);
+      outline: none;
+    }
+    .results-search-btn {
+      font-size: 12px;
+      color: var(--pr-navy);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      font-family: var(--sans);
+    }
+    .results-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 30px 32px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .results-sidebar {
+      background: var(--pr-surface);
+      border: 1px solid var(--pr-border);
+      border-radius: 13px;
+      padding: 22px;
+      position: sticky;
+      top: 130px;
+    }
+    .sidebar-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--pr-muted); margin-bottom: 16px; }
+    .filter-group { margin-bottom: 20px; }
+    .filter-label { font-size: 13px; font-weight: 600; color: var(--pr-text); margin-bottom: 9px; }
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--pr-muted);
+      padding: 5px 0;
+      cursor: pointer;
+      transition: color 0.1s;
+    }
+    .filter-option:hover { color: var(--pr-navy); }
+    .filter-check {
+      width: 16px; height: 16px;
+      border: 1.5px solid var(--pr-border);
+      border-radius: 4px;
+      background: var(--pr-surface);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .filter-check.checked { background: var(--pr-navy); border-color: var(--pr-navy); }
+    .filter-check.checked::after { content: '✓'; color: #fff; font-size: 10px; }
+    .results-main { display: flex; flex-direction: column; gap: 18px; }
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .result-term { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--pr-navy); }
+    .intent-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 20px;
+      background: #e6edf8;
+      color: #1B3A6B;
+      letter-spacing: 0.3px;
+    }
+    .result-count { font-size: 13px; color: var(--pr-muted); }
+    .result-block {
+      background: var(--pr-surface);
+      border: 1px solid var(--pr-border);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+    .block-header {
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border-bottom: 1px solid var(--pr-border);
+    }
+    .block-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .block-title { font-size: 14px; font-weight: 600; color: var(--pr-text); }
+    .block-count { font-size: 12px; color: var(--pr-muted); margin-left: auto; }
+    .block-body { padding: 18px 22px; }
+    .overview-text { font-size: 14px; color: var(--pr-muted); line-height: 1.75; }
+    .overview-text strong { color: var(--pr-text); font-weight: 600; }
+    .result-items { display: flex; flex-direction: column; gap: 10px; }
+    .result-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px;
+      border-radius: 10px;
+      background: var(--pr-bg);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .result-item:hover { background: var(--pr-light); }
+    .ri-icon {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .ri-info { flex: 1; }
+    .ri-title { font-size: 13px; font-weight: 600; color: var(--pr-text); margin-bottom: 3px; line-height: 1.35; }
+    .ri-meta { font-size: 11px; color: var(--pr-muted); }
+    .ri-badges { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+    .next-steps {
+      background: linear-gradient(135deg, #1B3A6B, #122a52);
+      border-radius: 13px;
+      padding: 22px 24px;
+    }
+    .next-title { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+    .next-items { display: flex; flex-direction: column; gap: 9px; }
+    .next-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 16px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .next-item:hover { background: rgba(255,255,255,0.16); }
+    .next-item-text { font-size: 13px; color: rgba(255,255,255,0.9); }
+    .next-arrow { margin-left: auto; color: rgba(255,255,255,0.45); font-size: 16px; }
+    .zero-results-block { padding: 28px; }
+    .zero-results-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+    /* FOOTER */
+    footer { background: #0d1f3c; padding: 48px 32px 28px; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+      margin-bottom: 24px;
+    }
+    .footer-brand-name { font-family: var(--serif); font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .footer-brand-desc { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+    .footer-col-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-link { font-size: 13px; color: rgba(255,255,255,0.58); cursor: pointer; transition: color 0.15s; text-decoration: none; background: none; border: none; text-align: left; font-family: var(--sans); }
+    .footer-link:hover { color: #fff; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-title { font-size: 32px; }
+      .eixos-grid { grid-template-columns: 1fr; }
+      .results-content { grid-template-columns: 1fr; }
+      .results-sidebar { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hero { padding: 48px 20px 72px; }
+      .search-card { margin: -36px 16px 0; padding: 22px 20px; }
+    }
+    @media (max-width: 560px) {
+      .perfis-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cursos-grid { grid-template-columns: 1fr; }
+      .projetos-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand" onclick="showPage('home')">
+      <div class="nav-logo">EJE</div>
+      <div>
+        <div class="nav-name">EJE-PR</div>
+        <div class="nav-sub">Escola Judiciária Eleitoral do Paraná</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="showPage('home')">Eixos</button>
+      <button class="nav-link" onclick="goSearch('cursos disponíveis')">Cursos</button>
+      <button class="nav-link" onclick="goSearch('projetos institucionais')">Projetos</button>
+      <button class="nav-link" onclick="goSearch('publicações revista')">Publicações</button>
+      <button class="nav-link" onclick="goSearch('para você perfil')">Para você</button>
+      <button class="nav-moodle">↗ Moodle</button>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">Escola Judiciária Eleitoral do Paraná</div>
+        <h1 class="hero-title">A escola que forma quem faz a democracia funcionar</h1>
+        <p class="hero-sub">Capacitação profissional, ciência eleitoral e educação para a cidadania — tudo em um só lugar.</p>
+        <div class="hero-ctas">
+          <button class="btn-primary-hero" onclick="document.getElementById('search-input').focus(); document.getElementById('search-input').scrollIntoView({behavior:'smooth'})">Explorar a escola</button>
+          <button class="btn-secondary-hero" onclick="goSearch('agenda eventos 2025')">Ver agenda de eventos</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-card">
+        <div class="search-label">✦ Comece aqui</div>
+        <div class="search-input-wrap">
+          <input id="search-input" class="search-input" type="text"
+            placeholder="O que você precisa encontrar? Ex: poder de polícia, Parlamento Jovem, adicional de qualificação..."
+            onkeydown="if(event.key==='Enter') doSearch()" />
+          <button class="search-btn" onclick="doSearch()">Descobrir →</button>
+        </div>
+        <div class="search-chips">
+          <span class="chips-label">Sugestões:</span>
+          <button class="chip" onclick="goSearch('adicional de qualificação')">Adicional de qualificação</button>
+          <button class="chip" onclick="goSearch('Parlamento Jovem')">Parlamento Jovem</button>
+          <button class="chip" onclick="goSearch('poder de polícia')">Poder de polícia</button>
+          <button class="chip" onclick="goSearch('curso para professores')">Cursos para professores</button>
+          <button class="chip" onclick="goSearch('propaganda eleitoral')">Propaganda eleitoral</button>
+          <button class="chip" onclick="goSearch('cidadania democracia')">Cidadania</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shortcuts-wrap">
+      <button class="shortcut" onclick="goSearch('cursos disponíveis')">📚 Cursos</button>
+      <button class="shortcut" onclick="goSearch('adicional de qualificação procedimento')">🎓 Adicional de qualificação</button>
+      <button class="shortcut" onclick="goSearch('certificados como obter')">📄 Certificados</button>
+      <button class="shortcut" onclick="goSearch('agenda eventos 2025')">📅 Agenda</button>
+      <button class="shortcut" onclick="goSearch('publicações revista Paraná Eleitoral')">📖 Publicações</button>
+    </div>
+
+    <!-- PERFIS -->
+    <div class="section-sm">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Por onde você começa?</div>
+          <div class="section-sub">Conteúdo personalizado para cada perfil</div>
+        </div>
+      </div>
+      <div class="perfis-grid">
+        <div class="perfil-card" onclick="goSearch('servidor TRE cursos trilhas adicional')">
+          <div class="perfil-icon" style="background:#e6edf8;">👤</div>
+          <div class="perfil-name">Servidor do TRE</div>
+          <div class="perfil-hint">Cursos, trilhas e adicional de qualificação</div>
+        </div>
+        <div class="perfil-card" onclick="goSearch('magistrado formação atualização jurídica')">
+          <div class="perfil-icon" style="background:#e6edf8;">⚖️</div>
+          <div class="perfil-name">Magistrado/a</div>
+          <div class="perfil-hint">Formação e atualização em direito eleitoral</div>
+        </div>
+        <div class="perfil-card" onclick="goSearch('cartório eleitoral orientações materiais procedimentos')">
+          <div class="perfil-icon" style="background:#e5f4ed;">🏛️</div>
+          <div class="perfil-name">Cartório Eleitoral</div>
+          <div class="perfil-hint">Orientações, materiais e procedimentos</div>
+        </div>
+        <div class="perfil-card" onclick="goSearch('professor projetos pedagógicos educação democracia')">
+          <div class="perfil-icon" style="background:#fdeee8;">📝</div>
+          <div class="perfil-name">Professor/a</div>
+          <div class="perfil-hint">Projetos, materiais e formação didática</div>
+        </div>
+        <div class="perfil-card" onclick="goSearch('estudante grupos de pesquisa oportunidades')">
+          <div class="perfil-icon" style="background:#fef3c7;">🎓</div>
+          <div class="perfil-name">Estudante</div>
+          <div class="perfil-hint">Pesquisa, eventos e oportunidades</div>
+        </div>
+        <div class="perfil-card" onclick="goSearch('cidadania democracia projetos abertos eventos')">
+          <div class="perfil-icon" style="background:#fdeee8;">🌐</div>
+          <div class="perfil-name">Cidadão</div>
+          <div class="perfil-hint">Projetos de cidadania e eventos abertos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EIXOS -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Os três eixos da escola</div>
+          <div class="section-sub">Toda a atuação da EJE-PR organizada em três dimensões</div>
+        </div>
+      </div>
+      <div class="eixos-grid">
+        <div class="eixo-card eixo-cap" onclick="goSearch('capacitação cursos trilhas adicional qualificação')">
+          <div class="eixo-num">01</div>
+          <div class="eixo-tag">Eixo 01</div>
+          <div class="eixo-title">Capacitação</div>
+          <div class="eixo-desc">Formação de excelência para magistrados, servidores e demais públicos da Justiça Eleitoral.</div>
+          <div class="eixo-items">
+            <div class="eixo-item"><div class="eixo-dot"></div>Cursos e trilhas de formação</div>
+            <div class="eixo-item"><div class="eixo-dot"></div>Adicional de qualificação</div>
+            <div class="eixo-item"><div class="eixo-dot"></div>Integração com o Moodle</div>
+          </div>
+          <button class="eixo-btn">Explorar este eixo</button>
+        </div>
+        <div class="eixo-card eixo-sci" onclick="goSearch('produção científica revista Paraná Eleitoral grupos de pesquisa')">
+          <div class="eixo-num">02</div>
+          <div class="eixo-tag">Eixo 02</div>
+          <div class="eixo-title">Produção Científica</div>
+          <div class="eixo-desc">Pesquisa, publicações e aprimoramento das práticas eleitorais no Paraná e no Brasil.</div>
+          <div class="eixo-items">
+            <div class="eixo-item"><div class="eixo-dot"></div>Revista Paraná Eleitoral</div>
+            <div class="eixo-item"><div class="eixo-dot"></div>Grupos de pesquisa</div>
+            <div class="eixo-item"><div class="eixo-dot"></div>Cafés culturais e podcasts</div>
+          </div>
+          <button class="eixo-btn">Explorar este eixo</button>
+        </div>
+        <div class="eixo-card eixo-cid" onclick="goSearch('cidadania democracia projetos Parlamento Jovem')">
+          <div class="eixo-num">03</div>
+          <div class="eixo-tag">Eixo 03</div>
+          <div class="eixo-title">Cidadania</div>
+          <div class="eixo-desc">Educação democrática para estudantes, professores, vereadores e a sociedade civil.</div>
+          <div class="eixo-items">
+            <div class="eixo-item"><div class="eixo-dot"></div>Parlamento Jovem</div>
+            <div class="eixo-item"><div class="eixo-dot"></div>Escola de Lideranças</div>
+            <div class="eixo-item"><div class="eixo-dot"></div>Cartório Cidadão</div>
+          </div>
+          <button class="eixo-btn">Explorar este eixo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJETOS -->
+    <div class="section" style="padding-top: 0;">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Projetos em destaque</div>
+          <div class="section-sub">Iniciativas que transformam conhecimento em ação democrática</div>
+        </div>
+        <button class="see-all" onclick="goSearch('projetos institucionais todos')">Ver todos os projetos →</button>
+      </div>
+      <div class="projetos-grid">
+        <div class="projeto-card" onclick="goSearch('Parlamento Jovem')">
+          <div class="projeto-thumb" style="background: var(--pr-cid);"></div>
+          <div class="projeto-body">
+            <span class="projeto-eixo-tag tag-cid">Cidadania</span>
+            <div class="projeto-name">Parlamento Jovem</div>
+            <div class="projeto-desc">Simulação legislativa que forma jovens como protagonistas da democracia no plenário do TRE-PR.</div>
+            <div class="projeto-publico">👩‍🎓 Estudantes do ensino médio · Professores</div>
+          </div>
+        </div>
+        <div class="projeto-card" onclick="goSearch('Escola de Lideranças câmara municipal vereador')">
+          <div class="projeto-thumb" style="background: var(--pr-cid);"></div>
+          <div class="projeto-body">
+            <span class="projeto-eixo-tag tag-cid">Cidadania</span>
+            <div class="projeto-name">Escola de Lideranças</div>
+            <div class="projeto-desc">Formação intensiva para vereadores, assessores e servidores de câmaras municipais do Paraná.</div>
+            <div class="projeto-publico">🏛️ Câmaras municipais · Vereadores</div>
+          </div>
+        </div>
+        <div class="projeto-card" onclick="goSearch('Por Dentro da Justiça Eleitoral visitas')">
+          <div class="projeto-thumb" style="background: var(--pr-cap);"></div>
+          <div class="projeto-body">
+            <span class="projeto-eixo-tag tag-cap">Cidadania</span>
+            <div class="projeto-name">Por Dentro da JE</div>
+            <div class="projeto-desc">Visitas guiadas ao TRE-PR para escolas, universidades e grupos organizados da sociedade civil.</div>
+            <div class="projeto-publico">🏫 Escolas · Grupos · Universidades</div>
+          </div>
+        </div>
+        <div class="projeto-card" onclick="goSearch('Educar para Transformar professores rede pública')">
+          <div class="projeto-thumb" style="background: var(--pr-sci);"></div>
+          <div class="projeto-body">
+            <span class="projeto-eixo-tag tag-sci">Cidadania</span>
+            <div class="projeto-name">Educar para Transformar</div>
+            <div class="projeto-desc">Capacitação de professores da rede pública para educação política e democrática em sala de aula.</div>
+            <div class="projeto-publico">📝 Professores da rede pública</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CURSOS -->
+    <div class="cursos-section-bg">
+      <div class="section" style="padding-top: 0; padding-bottom: 0;">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Cursos em destaque</div>
+            <div class="section-sub">Formação disponível para inscrição agora</div>
+          </div>
+          <button class="see-all" onclick="goSearch('todos os cursos disponíveis EAD presencial')">Ver todos os cursos →</button>
+        </div>
+        <div class="cursos-grid">
+          <div class="curso-card" onclick="goSearch('poder de polícia eleitoral curso')">
+            <div class="curso-meta">
+              <span class="meta-badge badge-ead">EAD</span>
+              <span class="meta-badge badge-aq">Pontuável AQ</span>
+            </div>
+            <div class="curso-name">Poder de Polícia Eleitoral</div>
+            <div class="curso-desc">Competências da Justiça Eleitoral na fiscalização e controle do processo democrático.</div>
+            <div class="curso-footer">
+              <span class="curso-duracao">20 horas · Online</span>
+              <button class="btn-curso">Ver curso</button>
+            </div>
+          </div>
+          <div class="curso-card" onclick="goSearch('propaganda eleitoral curso direito TSE')">
+            <div class="curso-meta">
+              <span class="meta-badge badge-ead">EAD</span>
+            </div>
+            <div class="curso-name">Propaganda Eleitoral Aplicada</div>
+            <div class="curso-desc">Legislação, limites, fiscalização e jurisprudência do TSE sobre propaganda eleitoral.</div>
+            <div class="curso-footer">
+              <span class="curso-duracao">30 horas · Online</span>
+              <button class="btn-curso">Ver curso</button>
+            </div>
+          </div>
+          <div class="curso-card" onclick="goSearch('curso para professores educação política democracia')">
+            <div class="curso-meta">
+              <span class="meta-badge badge-presencial">Presencial</span>
+            </div>
+            <div class="curso-name">Formação para Professores em Educação Política</div>
+            <div class="curso-desc">Metodologias e ferramentas para trabalhar democracia e direitos políticos em sala de aula.</div>
+            <div class="curso-footer">
+              <span class="curso-duracao">16 horas · Curitiba</span>
+              <button class="btn-curso">Ver curso</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENTOS -->
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Próximos eventos</div>
+          <div class="section-sub">Seminários, palestras e cafés culturais</div>
+        </div>
+        <button class="see-all" onclick="goSearch('agenda eventos seminários 2025')">Ver agenda completa →</button>
+      </div>
+      <div class="eventos-list">
+        <div class="evento-item" onclick="goSearch('seminário direito eleitoral 2025 maio')">
+          <div class="evento-date"><div class="evento-day">15</div><div class="evento-month">Mai</div></div>
+          <div class="evento-info">
+            <div class="evento-name">Seminário de Direito Eleitoral 2025</div>
+            <div class="evento-tipo">Seminário · Curitiba — Presencial e Online</div>
+          </div>
+          <button class="evento-cta">Inscrição aberta</button>
+        </div>
+        <div class="evento-item" onclick="goSearch('café cultural democracia controle eleitoral')">
+          <div class="evento-date"><div class="evento-day">22</div><div class="evento-month">Mai</div></div>
+          <div class="evento-info">
+            <div class="evento-name">Café Cultural: Democracia e Controle Eleitoral</div>
+            <div class="evento-tipo">Café Cultural · Formato híbrido · Aberto ao público</div>
+          </div>
+          <button class="evento-cta">Inscrição aberta</button>
+        </div>
+        <div class="evento-item" onclick="goSearch('palestra financiamento campanha eleitoral')">
+          <div class="evento-date"><div class="evento-day">03</div><div class="evento-month">Jun</div></div>
+          <div class="evento-info">
+            <div class="evento-name">Palestra: Financiamento de Campanhas no Brasil</div>
+            <div class="evento-tipo">Palestra · Online · Gratuito</div>
+          </div>
+          <button class="evento-cta">Em breve</button>
+        </div>
+        <div class="evento-item" onclick="goSearch('Parlamento Jovem 2025 abertura')">
+          <div class="evento-date"><div class="evento-day">10</div><div class="evento-month">Jun</div></div>
+          <div class="evento-info">
+            <div class="evento-name">Parlamento Jovem 2025 — Cerimônia de Abertura</div>
+            <div class="evento-tipo">Projeto · TRE-PR, Curitiba · Presencial</div>
+          </div>
+          <button class="evento-cta">Ver projeto</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <div class="stat-num">12.400+</div>
+          <div class="stat-label">Participantes capacitados</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">280+</div>
+          <div class="stat-label">Cursos e formações</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">15</div>
+          <div class="stat-label">Anos de atuação</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">48</div>
+          <div class="stat-label">Edições da Revista</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand-name">EJE-PR</div>
+            <div class="footer-brand-desc">Escola Judiciária Eleitoral do Paraná<br>Tribunal Regional Eleitoral do Paraná<br><br>Comprometida com a democracia, a formação e a cidadania.</div>
+          </div>
+          <div>
+            <div class="footer-col-title">Eixos</div>
+            <div class="footer-links">
+              <button class="footer-link" onclick="goSearch('capacitação cursos trilhas')">Capacitação</button>
+              <button class="footer-link" onclick="goSearch('produção científica revista pesquisa')">Produção Científica</button>
+              <button class="footer-link" onclick="goSearch('cidadania projetos democracia')">Cidadania</button>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Conteúdos</div>
+            <div class="footer-links">
+              <button class="footer-link" onclick="goSearch('cursos disponíveis')">Cursos</button>
+              <button class="footer-link" onclick="goSearch('projetos institucionais')">Projetos</button>
+              <button class="footer-link" onclick="goSearch('revista Paraná Eleitoral')">Revista</button>
+              <button class="footer-link" onclick="goSearch('podcasts')">Podcasts</button>
+              <button class="footer-link" onclick="goSearch('eventos agenda')">Eventos</button>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Institucional</div>
+            <div class="footer-links">
+              <button class="footer-link" onclick="showPage('home')">Sobre a escola</button>
+              <button class="footer-link" onclick="goSearch('adicional de qualificação procedimento')">Adicional de qualificação</button>
+              <button class="footer-link" onclick="goSearch('certificado como obter')">Certificados</button>
+              <button class="footer-link" onclick="showPage('home')">FAQ</button>
+              <button class="footer-link">TRE-PR</button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 EJE-PR · Escola Judiciária Eleitoral do Paraná. Todos os direitos reservados.</div>
+          <div class="footer-copy">Acessibilidade · Privacidade · Mapa do Site</div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /page-home -->
+
+  <!-- RESULTS PAGE -->
+  <div id="page-results" class="page">
+    <div class="results-topbar">
+      <div class="results-topbar-inner">
+        <button class="back-btn" onclick="showPage('home')">← Voltar ao início</button>
+        <div class="results-query-wrap">
+          <span style="font-size:15px; color:var(--pr-muted);">🔍</span>
+          <input id="results-input" class="results-query-input" type="text" placeholder="Refinar busca..." onkeydown="if(event.key==='Enter') doSearch()" />
+          <button class="results-search-btn" onclick="doSearch()">Buscar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-content">
+      <div class="results-sidebar">
+        <div class="sidebar-title">Refinar resultados</div>
+        <div class="filter-group">
+          <div class="filter-label">Tipo de conteúdo</div>
+          <div class="filter-option"><div class="filter-check checked"></div> Cursos</div>
+          <div class="filter-option"><div class="filter-check checked"></div> Publicações</div>
+          <div class="filter-option"><div class="filter-check checked"></div> Eventos</div>
+          <div class="filter-option"><div class="filter-check"></div> Podcasts</div>
+          <div class="filter-option"><div class="filter-check"></div> Projetos</div>
+          <div class="filter-option"><div class="filter-check"></div> Orientações</div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Eixo</div>
+          <div class="filter-option"><div class="filter-check checked"></div> Capacitação</div>
+          <div class="filter-option"><div class="filter-check checked"></div> Produção Científica</div>
+          <div class="filter-option"><div class="filter-check checked"></div> Cidadania</div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Formato</div>
+          <div class="filter-option"><div class="filter-check checked"></div> EAD / Online</div>
+          <div class="filter-option"><div class="filter-check checked"></div> Presencial</div>
+          <div class="filter-option"><div class="filter-check checked"></div> Híbrido</div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Público</div>
+          <div class="filter-option"><div class="filter-check"></div> Servidores</div>
+          <div class="filter-option"><div class="filter-check"></div> Magistrados</div>
+          <div class="filter-option"><div class="filter-check"></div> Professores</div>
+          <div class="filter-option"><div class="filter-check"></div> Estudantes</div>
+          <div class="filter-option"><div class="filter-check"></div> Público geral</div>
+        </div>
+      </div>
+      <div class="results-main" id="results-main-content"></div>
+    </div>
+  </div><!-- /page-results -->
+
+  <script>
+    const db = {
+      cursos: [
+        { id:'c1', title:'Poder de Polícia Eleitoral', desc:'Competências da JE na fiscalização do processo democrático. Aborda limites, jurisprudência e casos práticos do poder de polícia eleitoral.', formato:'EAD', horas:20, aq:true, perfis:['servidor','magistrado','cartório'], tags:['poder de polícia','fiscalização','direito eleitoral','controle','supervisão','autuação'] },
+        { id:'c2', title:'Propaganda Eleitoral Aplicada', desc:'Legislação, limites, fiscalização e jurisprudência do TSE. Inclui propaganda irregular, redes sociais e casos emblemáticos.', formato:'EAD', horas:30, aq:false, perfis:['servidor','magistrado','advogado'], tags:['propaganda','eleitoral','TSE','campanha','comunicação','digital','redes sociais'] },
+        { id:'c3', title:'Formação para Professores em Educação Política', desc:'Metodologias para trabalhar democracia, direitos políticos e cidadania na educação básica. Voltado a professores da rede pública.', formato:'Presencial', horas:16, aq:false, perfis:['professor'], tags:['professor','professores','educação','democracia','cidadania','escola','ensino','didática','formação'] },
+        { id:'c4', title:'Direito Eleitoral Avançado', desc:'Atualização completa em direito eleitoral: partidos, eleições, recursos, jurisprudência e TSE. Nível especializado.', formato:'EAD', horas:40, aq:true, perfis:['magistrado','advogado','servidor'], tags:['direito eleitoral','partidos','eleições','jurisprudência','avançado','TSE','recursos'] },
+        { id:'c5', title:'Financiamento de Campanhas Eleitorais', desc:'Regras do SPCE, prestação de contas, irregularidades e responsabilidade eleitoral. Essencial para cartórios e servidores.', formato:'EAD', horas:20, aq:true, perfis:['servidor','cartório','magistrado'], tags:['financiamento','campanha','SPCE','prestação de contas','dinheiro','fundo eleitoral'] },
+        { id:'c6', title:'Adicional de Qualificação — Orientação Completa', desc:'Tudo o que você precisa saber para conquistar o adicional de qualificação: requisitos, cursos pontuáveis e procedimentos de protocolo.', formato:'EAD', horas:4, aq:true, perfis:['servidor'], tags:['adicional','qualificação','benefício','certificado','procedimento','pontuação','requisitos','como','servidor'] },
+        { id:'c7', title:'Cidadania e Processo Eleitoral para Professores', desc:'Ferramentas práticas para discutir o sistema eleitoral brasileiro com estudantes da educação básica e média.', formato:'EAD', horas:10, aq:false, perfis:['professor'], tags:['professor','professores','cidadania','eleitoral','ensino','alunos','democracia','educação básica'] },
+        { id:'c8', title:'Justiça Eleitoral: Organização e Competências', desc:'Visão geral da estrutura, competências e funcionamento da Justiça Eleitoral para novos servidores e operadores do Direito.', formato:'EAD', horas:12, aq:true, perfis:['servidor','estudante','advogado'], tags:['justiça eleitoral','organização','competências','estrutura','TRE','TSE','introdução'] },
+      ],
+      projetos: [
+        { id:'p1', title:'Parlamento Jovem', desc:'Projeto de simulação legislativa para estudantes do ensino médio. Os participantes elaboram e debatem projetos de lei reais no plenário do TRE-PR, vivenciando o processo democrático na prática.', eixo:'cidadania', publico:'Estudantes do ensino médio e professores', tags:['parlamento jovem','parlamento','jovens','legislativo','escola','democracia','estudante','ensino médio','simulação','projetos de lei','plenário','TRE'] },
+        { id:'p2', title:'Escola de Lideranças', desc:'Formação intensiva para vereadores, assessores parlamentares e servidores de câmaras municipais do Paraná. Conteúdo prático e atualizado.', eixo:'cidadania', publico:'Vereadores e servidores de câmaras municipais', tags:['escola de lideranças','vereador','câmara','câmara municipal','liderança','legislativo municipal','município','assessor','parlamentar'] },
+        { id:'p3', title:'Por Dentro da Justiça Eleitoral', desc:'Visitas guiadas ao TRE-PR para escolas, universidades e grupos da sociedade civil. Uma experiência imersiva no coração da democracia paranaense.', eixo:'cidadania', publico:'Escolas, universidades e grupos organizados', tags:['visita','por dentro','justiça eleitoral','escola','TRE','democracia','guiada','universidade','tour'] },
+        { id:'p4', title:'Educar para Transformar', desc:'Capacitação de professores da rede pública para trabalhar educação política e democrática em sala de aula. Material didático incluso.', eixo:'cidadania', publico:'Professores da rede pública', tags:['educar','transformar','professor','professores','educação','rede pública','cidadania','sala de aula','democracia'] },
+        { id:'p5', title:'Cartório Cidadão', desc:'Ações de orientação e formação voltadas para o fortalecimento dos cartórios eleitorais como pontos de referência em cidadania.', eixo:'cidadania', publico:'Servidores de cartórios eleitorais', tags:['cartório cidadão','cartório','servidor','atendimento','cidadão','orientação','formação','eleitoral'] },
+        { id:'p6', title:'Cidadania em Plenário', desc:'Atividade de educação cívica realizada no plenário do TRE-PR, com ênfase na participação política e nos direitos democráticos.', eixo:'cidadania', publico:'Estudantes e grupos da sociedade civil', tags:['cidadania','plenário','cívica','participação','política','direitos','democracia','TRE'] },
+      ],
+      publicacoes: [
+        { id:'pub1', title:'Revista Paraná Eleitoral — v.12: Poder de Polícia', desc:'Artigos especializados sobre os limites e aplicações do poder de polícia eleitoral no contexto pós-2022.', tipo:'Revista', ano:2024, tags:['revista','poder de polícia','fiscalização','publicação','artigo','científico','Paraná Eleitoral'] },
+        { id:'pub2', title:'Artigo: Propaganda Eleitoral nas Redes Sociais', desc:'Análise da regulação da propaganda digital e os desafios para a Justiça Eleitoral no ambiente das plataformas digitais.', tipo:'Artigo', ano:2024, tags:['propaganda','redes sociais','digital','internet','eleitoral','artigo','publicação','regulação'] },
+        { id:'pub3', title:'Cartilha: Adicional de Qualificação — Guia Prático', desc:'Tudo sobre o adicional de qualificação para servidores: requisitos, cursos pontuáveis e como protocolar o pedido corretamente.', tipo:'Cartilha', ano:2024, tags:['adicional','qualificação','guia','cartilha','servidor','benefício','passo a passo','procedimento'] },
+        { id:'pub4', title:'Revista Paraná Eleitoral — v.11: Cidadania e Democracia', desc:'Artigos sobre educação para a cidadania, participação política, democracia deliberativa e formação cívica.', tipo:'Revista', ano:2023, tags:['revista','cidadania','democracia','participação','política','científico','Paraná Eleitoral','publicação'] },
+        { id:'pub5', title:'Guia do Professor: Democracia na Escola', desc:'Material de apoio pedagógico completo para professores trabalharem temas eleitorais com estudantes do ensino básico.', tipo:'Guia', ano:2024, tags:['professor','professores','democracia','escola','guia','material didático','educação','pedagógico'] },
+        { id:'pub6', title:'Revista Paraná Eleitoral — v.10: Financiamento Eleitoral', desc:'Edição dedicada ao financiamento de campanhas, SPCE, prestação de contas e transparência eleitoral.', tipo:'Revista', ano:2023, tags:['revista','financiamento','campanha','SPCE','transparência','científico','Paraná Eleitoral'] },
+      ],
+      eventos: [
+        { id:'e1', title:'Seminário de Direito Eleitoral 2025', desc:'Seminário anual com especialistas de todo o Brasil. Debates sobre legislação, jurisprudência e casos recentes.', tipo:'Seminário', data:'15/05/2025', tags:['seminário','direito eleitoral','2025','especialistas','atualização','legislação','jurisprudência'] },
+        { id:'e2', title:'Café Cultural: Democracia e Controle Eleitoral', desc:'Debate informal sobre democracia, controle e participação. Aberto ao público, entrada gratuita.', tipo:'Café Cultural', data:'22/05/2025', tags:['café cultural','democracia','controle','público','debate','informal','cidadania'] },
+        { id:'e3', title:'Palestra: Financiamento de Campanhas no Brasil', desc:'Análise das regras de financiamento eleitoral, SPCE e casos emblemáticos da jurisprudência recente.', tipo:'Palestra', data:'03/06/2025', tags:['palestra','financiamento','campanha','SPCE','regras','jurisprudência'] },
+        { id:'e4', title:'Parlamento Jovem 2025 — Cerimônia de Abertura', desc:'Abertura oficial da edição 2025 do Parlamento Jovem. Estudantes de todo o Paraná participam da sessão inaugural.', tipo:'Evento', data:'10/06/2025', tags:['parlamento jovem','2025','abertura','estudantes','cerimônia','plenário','TRE'] },
+        { id:'e5', title:'Visita Acadêmica — Grupos de Pesquisa', desc:'Visita especial ao TRE-PR voltada para grupos de pesquisa e pós-graduação em direito eleitoral.', tipo:'Visita', data:'20/06/2025', tags:['visita','acadêmica','pesquisa','pós-graduação','grupos de pesquisa','TRE','eleitoral'] },
+      ],
+      orientacoes: [
+        { id:'o1', title:'Adicional de Qualificação — Passo a Passo Completo', desc:'Requisitos, cursos pontuáveis, documentação necessária e como protocolar o pedido do adicional de qualificação.', tipo:'Orientação', tags:['adicional','qualificação','passo a passo','requisitos','protocolo','como fazer','procedimento','benefício','servidor','pontuação'] },
+        { id:'o2', title:'Como obter seu certificado de conclusão', desc:'Procedimento completo para solicitar e receber o certificado após a conclusão de um curso da EJE-PR.', tipo:'Orientação', tags:['certificado','curso','como','procedimento','emissão','conclusão','solicitar','receber'] },
+        { id:'o3', title:'Integração Moodle — Como acessar os cursos online', desc:'Passo a passo para criar conta, acessar cursos e navegar na plataforma de aprendizado da EJE-PR.', tipo:'Orientação', tags:['moodle','acesso','conta','plataforma','online','ead','como acessar','login'] },
+      ]
+    };
+
+    function score(item, terms) {
+      let s = 0;
+      const all = (item.tags||[]).concat([item.title, item.desc||'']).map(x=>x.toLowerCase());
+      terms.forEach(t=>{ if(all.some(a=>a.includes(t))) s++; });
+      return s;
+    }
+
+    function search(query) {
+      const q = query.toLowerCase();
+      const terms = q.split(/\s+/).filter(t=>t.length>2);
+      const res = {cursos:[],projetos:[],publicacoes:[],eventos:[],orientacoes:[]};
+      ['cursos','projetos','publicacoes','eventos','orientacoes'].forEach(cat=>{
+        res[cat] = db[cat].filter(item=>score(item,terms)>0).sort((a,b)=>score(b,terms)-score(a,terms));
+      });
+      return res;
+    }
+
+    function detectIntent(query) {
+      const q = query.toLowerCase();
+      if(q.includes('parlamento jovem')) return {label:'Projeto institucional · Eixo Cidadania'};
+      if(q.includes('adicional')||q.includes('qualificação')) return {label:'Orientação procedimental · Capacitação'};
+      if(q.includes('professor')||q.includes('professores')) return {label:'Perfil: Professor/a · Formação'};
+      if(q.includes('revista')) return {label:'Tipo de conteúdo · Produção Científica'};
+      if(q.includes('cidadania')||q.includes('democracia')) return {label:'Tema amplo · Eixo Cidadania'};
+      if(q.includes('poder de polícia')||q.includes('propaganda')||q.includes('financiamento')) return {label:'Tema jurídico-eleitoral · Direito Eleitoral'};
+      if(q.includes('servidor')||q.includes('TRE')) return {label:'Perfil: Servidor/a · Capacitação'};
+      if(q.includes('cursos')||q.includes('curso')) return {label:'Tipo de conteúdo · Capacitação'};
+      return {label:'Busca geral · EJE-PR'};
+    }
+
+    const overviewMap = {
+      'poder de polícia':'O <strong>poder de polícia eleitoral</strong> é a competência da Justiça Eleitoral para regular, fiscalizar e coibir abusos no processo democrático. Abrange propaganda, conduta de candidatos, uso da máquina pública e muito mais. A EJE-PR oferece formação especializada neste tema para servidores, magistrados e operadores do Direito.',
+      'propaganda eleitoral':'A <strong>propaganda eleitoral</strong> é regulada pela legislação eleitoral e pela jurisprudência do TSE. Envolve regras sobre horário, local, financiamento, conteúdo e propaganda irregular — inclusive em meios digitais e redes sociais. Conteúdo essencial para servidores, magistrados e advogados eleitoralistas.',
+      'adicional':'O <strong>adicional de qualificação</strong> é um benefício remuneratório para servidores do TRE-PR que concluem cursos de capacitação reconhecidos. Exige carga horária mínima, documentação específica e protocolo administrativo. Veja abaixo o passo a passo completo e os cursos pontuáveis.',
+      'parlamento jovem':'O <strong>Parlamento Jovem</strong> é o principal projeto de cidadania da EJE-PR. Estudantes do ensino médio vivenciam o processo legislativo de forma real — elaboram e debatem projetos de lei no plenário do TRE-PR. Uma experiência transformadora que conecta jovens à democracia.',
+      'cidadania':'O eixo de <strong>Cidadania</strong> da EJE-PR reúne projetos, formações e eventos voltados à educação democrática. Inclui o Parlamento Jovem, Escola de Lideranças, Educar para Transformar e outros programas para estudantes, professores, vereadores e a sociedade civil.',
+      'professor':'A EJE-PR tem uma linha específica de formação para <strong>professores</strong>. Inclui cursos online e presenciais, materiais didáticos, o projeto Educar para Transformar e o Parlamento Jovem — que transforma a sala de aula em espaço de vivência democrática real.',
+      'financiamento':'O <strong>financiamento de campanhas eleitorais</strong> é regulado pelo sistema SPCE e envolve prestação de contas, transparência e controle. A EJE-PR oferece cursos, publicações e eventos dedicados a este tema crucial para a integridade do processo eleitoral.',
+    };
+
+    function buildOverview(query) {
+      const q = query.toLowerCase();
+      for(const k in overviewMap){ if(q.includes(k)) return overviewMap[k]; }
+      return `Encontramos conteúdos relacionados a <strong>"${query}"</strong> no acervo da EJE-PR. Os resultados abaixo estão organizados por tipo de conteúdo para facilitar sua navegação.`;
+    }
+
+    function renderBlock(icon,bg,title,itemsHtml,count){
+      if(!itemsHtml) return '';
+      return `<div class="result-block">
+        <div class="block-header">
+          <div class="block-icon" style="background:${bg}">${icon}</div>
+          <div class="block-title">${title}</div>
+          <div class="block-count">${count} resultado${count!==1?'s':''}</div>
+        </div>
+        <div class="block-body"><div class="result-items">${itemsHtml}</div></div>
+      </div>`;
+    }
+
+    function courseItem(c){ return `<div class="result-item" onclick="goSearch('${c.title.replace(/'/g,"\\'")}')">
+      <div class="ri-icon" style="background:#e6edf8;">📚</div>
+      <div class="ri-info">
+        <div class="ri-title">${c.title}</div>
+        <div class="ri-meta">${c.formato} · ${c.horas}h · ${c.perfis.join(', ')}</div>
+        <div class="ri-badges">
+          <span class="meta-badge badge-${c.formato==='EAD'?'ead':'presencial'}">${c.formato}</span>
+          ${c.aq?'<span class="meta-badge badge-aq">Pontuável AQ</span>':''}
+        </div>
+      </div>
+    </div>`;}
+
+    function projectItem(p){ return `<div class="result-item" onclick="goSearch('${p.title.replace(/'/g,"\\'")}')">
+      <div class="ri-icon" style="background:#fdeee8;">🌐</div>
+      <div class="ri-info">
+        <div class="ri-title">${p.title}</div>
+        <div class="ri-meta">${p.publico}</div>
+        <div class="ri-badges"><span class="meta-badge tag-cid">Cidadania</span></div>
+      </div>
+    </div>`;}
+
+    function pubItem(p){ return `<div class="result-item">
+      <div class="ri-icon" style="background:#e5f4ed;">📖</div>
+      <div class="ri-info">
+        <div class="ri-title">${p.title}</div>
+        <div class="ri-meta">${p.tipo} · ${p.ano}</div>
+        <div class="ri-badges"><span class="meta-badge tag-sci">${p.tipo}</span></div>
+      </div>
+    </div>`;}
+
+    function eventoItem(e){ return `<div class="result-item">
+      <div class="ri-icon" style="background:#fef3c7;">📅</div>
+      <div class="ri-info">
+        <div class="ri-title">${e.title}</div>
+        <div class="ri-meta">${e.tipo} · ${e.data}</div>
+      </div>
+    </div>`;}
+
+    function orItem(o){ return `<div class="result-item">
+      <div class="ri-icon" style="background:#f3e8ff;">📋</div>
+      <div class="ri-info">
+        <div class="ri-title">${o.title}</div>
+        <div class="ri-meta">${o.tipo} · Orientação procedimental</div>
+      </div>
+    </div>`;}
+
+    function buildNextSteps(results){
+      const steps=[];
+      if(results.cursos.length>0) steps.push(`Fazer o curso: ${results.cursos[0].title}`);
+      if(results.publicacoes.length>0) steps.push(`Ler: ${results.publicacoes[0].title}`);
+      if(results.eventos.length>0) steps.push(`Ver evento: ${results.eventos[0].title}`);
+      if(results.projetos.length>0) steps.push(`Conhecer o projeto: ${results.projetos[0].title}`);
+      if(results.orientacoes.length>0) steps.push(`Ver orientação: ${results.orientacoes[0].title}`);
+      if(steps.length===0) steps.push('Fale com a equipe da EJE-PR');
+      const items=steps.slice(0,4).map(s=>`<div class="next-item"><span class="next-item-text">→ ${s}</span><span class="next-arrow">›</span></div>`).join('');
+      return `<div class="next-steps"><div class="next-title">Próximos passos sugeridos</div><div class="next-items">${items}</div></div>`;
+    }
+
+    let currentQuery='';
+
+    function doSearch(){
+      const ri=document.getElementById('results-input');
+      const si=document.getElementById('search-input');
+      const query=(ri&&ri.value.trim())||(si&&si.value.trim())||currentQuery;
+      if(!query) return;
+      goSearch(query);
+    }
+
+    function goSearch(query){
+      currentQuery=query;
+      showPage('results');
+      const ri=document.getElementById('results-input');
+      const si=document.getElementById('search-input');
+      if(ri) ri.value=query;
+      if(si) si.value=query;
+
+      const results=search(query);
+      const intent=detectIntent(query);
+      const main=document.getElementById('results-main-content');
+      if(!main) return;
+
+      const total=Object.values(results).reduce((s,arr)=>s+arr.length,0);
+
+      let html=`
+        <div class="result-header">
+          <span class="result-term">"${query}"</span>
+          <span class="intent-badge">${intent.label}</span>
+        </div>
+        <div class="result-count">${total} resultado${total!==1?'s':''} encontrado${total!==1?'s':''} no acervo da EJE-PR</div>
+        <div class="result-block">
+          <div class="block-header">
+            <div class="block-icon" style="background:#e6edf8;">💡</div>
+            <div class="block-title">Visão geral do tema</div>
+          </div>
+          <div class="block-body"><p class="overview-text">${buildOverview(query)}</p></div>
+        </div>`;
+
+      if(results.orientacoes.length>0)
+        html+=renderBlock('📋','#f3e8ff','Orientações procedimentais',results.orientacoes.map(orItem).join(''),results.orientacoes.length);
+      if(results.projetos.length>0)
+        html+=renderBlock('🌐','#fdeee8','Projetos relacionados',results.projetos.map(projectItem).join(''),results.projetos.length);
+      if(results.cursos.length>0)
+        html+=renderBlock('📚','#e6edf8','Cursos disponíveis',results.cursos.slice(0,4).map(courseItem).join(''),results.cursos.length);
+      if(results.publicacoes.length>0)
+        html+=renderBlock('📖','#e5f4ed','Publicações e Revista Paraná Eleitoral',results.publicacoes.slice(0,3).map(pubItem).join(''),results.publicacoes.length);
+      if(results.eventos.length>0)
+        html+=renderBlock('📅','#fef3c7','Eventos e seminários',results.eventos.map(eventoItem).join(''),results.eventos.length);
+
+      if(total===0){
+        html+=`<div class="result-block"><div class="block-body zero-results-block">
+          <p class="overview-text">Não encontramos conteúdo exatamente sobre <strong>"${query}"</strong>.<br><br>Explore estes temas relacionados:</p>
+          <div class="zero-results-chips">
+            <button class="chip" onclick="goSearch('direito eleitoral')">Direito eleitoral</button>
+            <button class="chip" onclick="goSearch('cidadania democracia')">Cidadania</button>
+            <button class="chip" onclick="goSearch('cursos disponíveis')">Todos os cursos</button>
+            <button class="chip" onclick="goSearch('projetos institucionais')">Todos os projetos</button>
+            <button class="chip" onclick="goSearch('adicional de qualificação')">Adicional de qualificação</button>
+          </div>
+        </div></div>`;
+      }
+
+      html+=buildNextSteps(results);
+
+      const publicos=['Servidores','Magistrados','Professores','Estudantes','Cidadãos'];
+      const chips=publicos.map(p=>`<button class="chip" onclick="goSearch('${query} ${p.toLowerCase()}')">${p}</button>`).join('');
+      html+=`<div style="padding:12px 0 24px;">
+        <div style="font-size:12px;color:var(--pr-muted);margin-bottom:10px;font-weight:500;">Refinar por público:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">${chips}</div>
+      </div>`;
+
+      main.innerHTML=html;
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function showPage(name){
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      const pg=document.getElementById('page-'+name);
+      if(pg) pg.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
